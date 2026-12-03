@@ -1,94 +1,40 @@
-# Less yak shaving. More things that work.
+# Hi, I’m Felix Wang
 
-An agent can write a thousand lines before lunch. Cool. Did anyone need them?
+I studied electrical engineering at the University of Virginia. I work on small tools for AI coding agents, and I use robotics projects to explore how software behaves when it has to move something.
 
-That's the question I keep coming back to: coding tools, automation, and robots that eventually have to deal with the real world.
+[Developer tools](#developer-tools) · [Robotics and research](#robotics-and-research) · [What I want to try next](#what-i-want-to-try-next) · [Personal site](https://wjddidi-1.github.io/)
 
-## A few hills I'll die on
+## Developer tools
 
-**Context is a budget. Spend it like it's yours.**  
-Dumping the whole repo into a model isn't a strategy. It's a very expensive way to say "good luck, bestie."
+- **[AI Context Doctor](https://github.com/WJDdidi-1/ai-context-doctor)** scans a repository for logs, build output and other files that can crowd out useful context for a coding agent. [Package on npm](https://www.npmjs.com/package/ai-context-doctor)
+- **[DSH Plugin Toolkit](https://github.com/WJDdidi-1/dsh-plugin-toolkit)** helps build and test DeepSeek Harness plugins. I’m interested in the last mile here: whether the package someone installs behaves like the one that worked in development. [Package on npm](https://www.npmjs.com/package/dsh-plugin-toolkit)
+- **[Flake Ledger](https://github.com/WJDdidi-1/flake-ledger)** reads JUnit reports across CI runs and keeps evidence of failures that passed on retry. [Example runs](https://github.com/WJDdidi-1/flake-ledger#readme)
 
-**The best feature might be a deleted feature.**  
-If a tool quietly fixes the annoying part and gets out of the way, that's a W. Every background job does not need its own dashboard cinematic universe.
+I use AI coding agents in this work. My focus is deciding what a change should achieve, setting review gates and asking for evidence before calling it done.
 
-**Autonomy needs boundaries.**  
-Give an agent a clear goal, a way to check its work, and a stopping point. "Keep improving" is how you wake up to six abstractions and a settings page nobody asked for.
+## Robotics and research
 
-**Ship small. Bring receipts.**  
-A demo gets attention. A reproducible result earns trust. If it only works on my machine, the plot is still developing.
+[![Path recorded in simulation. The car steers around a circular obstacle and stops near its target.](https://raw.githubusercontent.com/WJDdidi-1/Smart-Robotic-Car-with-LLM-Interaction/9b443b675c7f2ed9e337f265979d49cfc813b289/docs/demo-path.svg)](https://github.com/WJDdidi-1/Smart-Robotic-Car-with-LLM-Interaction)
 
-**Reality gets the final code review.**  
-A robot doesn't care how convincing the explanation sounds. Neither does a broken install. Measure what happened, learn from the failure, try again.
+The plot shows a run from the [Python car simulation](https://github.com/WJDdidi-1/Smart-Robotic-Car-with-LLM-Interaction). The demo starts with a command, turns it into motion and steers around an obstacle. Hardware integration is a next step.
 
-## Featured projects
+<details>
+<summary>Replay the car demo</summary>
 
-### [ai-context-doctor](https://github.com/WJDdidi-1/ai-context-doctor)
-
-Finds the files your coding agent should not read: build output, logs, lockfiles, oversized data dumps. It only reads names, sizes, and your ignore/policy files. Nothing is uploaded.
+From a checkout of that repository, run:
 
 ```sh
-npx ai-context-doctor
-npx ai-context-doctor --json
+python3 -m apps.demo
 ```
 
-[npm](https://www.npmjs.com/package/ai-context-doctor)
+The demo reports whether the car arrived and the closest clearance recorded on the way.
 
-### [dsh-plugin-toolkit](https://github.com/WJDdidi-1/dsh-plugin-toolkit)
+</details>
 
-Everything a DeepSeek Harness plugin needs between `init` and a version the market index accepts: scaffolding, a test harness, a dev mount, a doctor, and a release path that does not depend on remembering fourteen steps.
+- **[NAO hospital navigation](https://github.com/WJDdidi-1/HRI_NaoHospital)** was a team project at UVA. I helped integrate and test dialogue and navigation. Comparing API-based and keyword-based dialogue made response time a design decision for the demo. [See the system diagram](https://github.com/WJDdidi-1/HRI_NaoHospital/blob/35c0a500b0e94ce13a22ee58fd24d1b70a539eeb/docs/architecture.svg)
+- **[GraphTALK](https://github.com/WJDdidi-1/GML-Machine-Learning-On-Graphs)** was a team study on recognising ASL signs from skeleton keypoints.
+- **[Calcium imaging paper](https://doi.org/10.1145/3644116.3644160)** is my sole-author work on fluorescence data analysis.
 
-```sh
-npx dsh-plugin-toolkit@latest init ./my-panel --name my-panel
-npx dsh-plugin-toolkit@latest verify .
-```
+## What I want to try next
 
-[npm](https://www.npmjs.com/package/dsh-plugin-toolkit)
-
-### [flake-ledger](https://github.com/WJDdidi-1/flake-ledger)
-
-Reads JUnit XML across CI runs, keeps passed-on-retry evidence, and ranks flaky tests with trend labels (`new`, `chronic`) instead of letting a retry hide the problem.
-
-```sh
-npm run example   # from a checkout, against the checked-in runs
-```
-
-[npm](https://www.npmjs.com/package/flake-ledger)
-
-### [lockfile-provenance-gate](https://github.com/WJDdidi-1/lockfile-provenance-gate)
-
-Checks that a dependency's Sigstore provenance is bound to the repository and workflow you trust, and that the signed subject digest matches the lockfile integrity. It reads metadata only; it never installs the package it audits.
-
-```sh
-npx lockfile-provenance-gate --help
-```
-
-[npm](https://www.npmjs.com/package/lockfile-provenance-gate)
-
-## Robotics & experiments
-
-### [Smart-Robotic-Car-with-LLM-Interaction](https://github.com/WJDdidi-1/Smart-Robotic-Car-with-LLM-Interaction)
-
-Spoken command to intent to unicycle motion, with ray-marched sensing, obstacle avoidance, and go-to control. Standard-library Python, 31 tests, CI. The hardware bridge, microphone, and camera are not built yet; the repo only claims what the simulation and tests prove.
-
-### [HRI_NaoHospital](https://github.com/WJDdidi-1/HRI_NaoHospital)
-
-A NAO/Pepper-sized hospital greeter: expression recognition, speech dialogue, Dijkstra route planning over a weighted floorplan, and walk commands. The planner is covered by tests. The motion and interaction modules need NAOqi 2.5 and the robot, so they do not run on a laptop.
-
-## More tools
-
-- [dsh-plugin-example](https://github.com/WJDdidi-1/dsh-plugin-example) — a 70-line plugin with one sidebar tab and one behavior test; the shortest path into the toolkit.
-- [cli-path-doctor](https://github.com/WJDdidi-1/cli-path-doctor) — explains why a CLI command is missing across shells, npm installs, and daemons.
-- [cache-verdict](https://github.com/WJDdidi-1/cache-verdict) — times cold vs warm build-cache runs and says whether the cache is actually paying for itself.
-- [GML-Machine-Learning-On-Graphs](https://github.com/WJDdidi-1/GML-Machine-Learning-On-Graphs) — ASL sign recognition from MediaPipe skeleton graphs; a 24-class feasibility study.
-
-## Engineering notes
-
-A few things I keep running into:
-
-- Most agent failures I see are context failures, not model failures. The fix is usually a smaller input and a clearer stopping condition.
-- A tool that only adds a dashboard is not automation. It is a second job.
-- Reproducible output beats a polished demo. If the result changes when I rerun it, I do not trust it yet.
-- Robots are a good reality check for software: the floor is uneven, the sensor is noisy, and the demo has to end.
-
-If you find a reproducible bug or a simpler approach, open an issue.
+I’d like to see what happens when a robot has a limited sensing budget. Which measurements should it spend that budget on, and does the answer change in a crowded space? I’d start in simulation and compare simple selection rules using the same budget.
