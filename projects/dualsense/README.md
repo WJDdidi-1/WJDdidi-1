@@ -2,6 +2,20 @@
 
 DualSense was a 2025 University of Virginia team project that explored respiration-rate estimation from Wi-Fi channel state information (CSI) and 60 GHz FMCW radar. The team pipeline estimates a rate from each input and combines the estimates using confidence weights. This case study isolates one integration question: what should the software return when the sensors disagree or one can no longer supply an estimate?
 
+## Signal path
+
+```mermaid
+flowchart LR
+    WIFI["ESP32 Wi-Fi CSI"] --> ALIGN["Align overlapping timestamps"]
+    RADAR["Infineon 60 GHz radar I/Q"] --> ALIGN
+    ALIGN --> WINDOW["Estimate BPM and confidence per window"]
+    WINDOW --> FUSE["Combine estimates by confidence"]
+    FUSE --> TRACE["Respiration-rate trace"]
+    TEST["Synthetic Python test inputs"] -.-> FUSE
+```
+
+The public test enters at the fusion step. For example, inputs of 14 and 18 BPM with confidence scores of 3 and 1 produce 15 BPM. If either estimate is missing, the remaining estimate is returned.
+
 ## My role
 
 I led the course project and carried out hands-on data collection, including a measurement with foil. I designed the experiment and set up the radar with a teammate, who also completed part of the analysis.
