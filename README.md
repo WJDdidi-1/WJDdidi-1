@@ -30,6 +30,14 @@ I also wrote a [conference paper on calcium-imaging data](https://doi.org/10.114
 
 ## Try a demo
 
+### DualSense fusion demo
+
+[![Three synthetic cases: confidence-weighted fusion, radar dropout, and both estimates unavailable.](projects/dualsense/media/fusion-demo.gif)](projects/dualsense/)
+
+The animation shows 14 and 18 BPM combining to 15 BPM, a fallback to 14 BPM when radar drops out, and no estimate when both inputs are missing. [Static preview](projects/dualsense/media/fusion-preview.png).
+
+### Robot navigation simulation
+
 [![Path recorded in simulation. The car steers around a circular obstacle and stops near its target.](https://raw.githubusercontent.com/WJDdidi-1/Smart-Robotic-Car-with-LLM-Interaction/9b443b675c7f2ed9e337f265979d49cfc813b289/docs/demo-path.svg)](https://github.com/WJDdidi-1/Smart-Robotic-Car-with-LLM-Interaction)
 
 The plot comes from a [Python car simulation](https://github.com/WJDdidi-1/Smart-Robotic-Car-with-LLM-Interaction) that turns a command into motion. Hardware integration is a next step.

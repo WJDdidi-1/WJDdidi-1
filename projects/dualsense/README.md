@@ -2,6 +2,12 @@
 
 DualSense was a 2025 University of Virginia team project that explored respiration-rate estimation from Wi-Fi channel state information (CSI) and 60 GHz FMCW radar. The team pipeline estimates a rate from each input and combines the estimates using confidence weights. This case study isolates one integration question: what should the software return when the sensors disagree or one can no longer supply an estimate?
 
+## DualSense fusion demo
+
+[![Three synthetic cases: confidence-weighted fusion, radar dropout, and both estimates unavailable.](media/fusion-demo.gif)](media/fusion-preview.png)
+
+The animation shows 14 and 18 BPM combining to 15 BPM, a fallback to 14 BPM when radar drops out, and no estimate when both inputs are missing. [Static preview](media/fusion-preview.png).
+
 ## Signal path
 
 ```mermaid
