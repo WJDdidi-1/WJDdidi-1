@@ -36,7 +36,22 @@ I also wrote a [conference paper on calcium-imaging data](https://doi.org/10.114
 
 The animation shows 14 and 18 BPM combining to 15 BPM, a fallback to 14 BPM when radar drops out, and no estimate when both inputs are missing. [Static preview](projects/dualsense/media/fusion-preview.png).
 
+### AI Context Doctor
+
+[![Scan a sample repository, apply context rules and report candidate noise.](media/context-doctor.png)](https://github.com/WJDdidi-1/ai-context-doctor#what-it-looks-like)
+
+The local fixture run scanned 8 files and reported a context health score of 43/100. [Run the same CLI example](https://github.com/WJDdidi-1/ai-context-doctor#what-it-looks-like).
+
+### NAO hospital navigation
+
+[![Visitor dialogue feeds the weighted floorplan planner, which supplies a route to motion control.](media/nao.png)](https://github.com/WJDdidi-1/HRI_NaoHospital/blob/main/docs/architecture.svg)
+
+The seven planner tests ran locally. The physical demonstration uses the NAOqi runtime. [Read the planner setup](https://github.com/WJDdidi-1/HRI_NaoHospital#running-the-parts-that-do-not-need-the-robot).
+
 ### Robot navigation simulation
+
+[![A command becomes an intent, the simulated controller navigates around an obstacle and the car stops at its target.](media/robot-car.png)](https://github.com/WJDdidi-1/Smart-Robotic-Car-with-LLM-Interaction)
+
 
 [![Path recorded in simulation. The car steers around a circular obstacle and stops near its target.](https://raw.githubusercontent.com/WJDdidi-1/Smart-Robotic-Car-with-LLM-Interaction/9b443b675c7f2ed9e337f265979d49cfc813b289/docs/demo-path.svg)](https://github.com/WJDdidi-1/Smart-Robotic-Car-with-LLM-Interaction)
 
