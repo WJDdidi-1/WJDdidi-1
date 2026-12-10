@@ -6,6 +6,9 @@ I studied electrical engineering at the University of Virginia. I’m interested
 
 ## Selected work
 
+**[DualSense](projects/dualsense/)** · Sensor fusion test case<br>
+A hardware-free check of how a Wi-Fi CSI and radar fusion rule responds to disagreement, dropout and zero confidence. The case documents a UVA team project and uses synthetic inputs for the published checks.
+
 **[AI Context Doctor](https://github.com/WJDdidi-1/ai-context-doctor)** · Developer tools  
 A local scanner that points out logs, build output and large exports before they fill an agent’s context. My focus in this AI-assisted work is setting requirements and review criteria. [Run the example](https://github.com/WJDdidi-1/ai-context-doctor#what-it-looks-like) · [npm package](https://www.npmjs.com/package/ai-context-doctor)
 
