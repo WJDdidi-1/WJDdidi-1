@@ -1,16 +1,46 @@
-# Hi, I’m Felix Wang
+# Felix Wang
 
-I studied electrical engineering at the University of Virginia. I’m interested in two practical questions: what should a coding agent read before it starts work, and what should a robot measure before it moves?
+I build developer tools and study how robots make decisions from imperfect sensor data. I studied electrical engineering at the University of Virginia.
 
-[Selected work](#selected-work) · [Try a demo](#try-a-demo) · [What I want to explore](#what-i-want-to-explore) · [Personal site](https://wjddidi-1.github.io/)
+[Open source](#open-source) · [Tools I maintain](#tools-i-maintain) · [Robotics and coursework](#robotics-and-coursework) · [Personal site](https://wjddidi-1.github.io/)
 
-## Selected work
+## Open source
 
-**[DualSense](projects/dualsense/)** · Sensor fusion test case<br>
-A hardware-free check of how a Wi-Fi CSI and radar fusion rule responds to disagreement, dropout and zero confidence. The case documents a UVA team project and uses synthetic inputs for the published checks.
+**How did a packet count end up in an address field?** On macOS, `netstat -ib` sometimes leaves the address blank. The `jc` parser shifted every counter that followed one column to the left. I reproduced the bug on 11 of 40 rows, [reported it in jc #935](https://github.com/kellyjonbrazil/jc/issues/935) and [fixed the parser in #936](https://github.com/kellyjonbrazil/jc/pull/936).
 
-**[AI Context Doctor](https://github.com/WJDdidi-1/ai-context-doctor)** · Developer tools  
-A local scanner that points out logs, build output and large exports before they fill an agent’s context. My focus in this AI-assisted work is setting requirements and review criteria. [Run the example](https://github.com/WJDdidi-1/ai-context-doctor#what-it-looks-like) · [npm package](https://www.npmjs.com/package/ai-context-doctor)
+| More merged fixes | What changed |
+| --- | --- |
+| [goja #926](https://github.com/dop251/goja/pull/926) · Go | Fixed how the JavaScript compiler handles `super` in class field initializers. |
+| [LiquidJS #1040](https://github.com/harttle/liquidjs/pull/1040) · TypeScript | Made array searches respect Liquid’s rules for values like `0` and `""`. |
+| [lopdf #705](https://github.com/J-F-Liu/lopdf/pull/705) · Rust | Resolved indirect PDF references when reading font encodings. |
+| [ozzo-validation #244](https://github.com/go-ozzo/ozzo-validation/pull/244) · Go | Kept validation errors for different integer map keys from overwriting each other. |
+
+I also write bug reports with steps to reproduce them, including [a silently dropped Send in LangGraph](https://github.com/langchain-ai/langgraph/issues/9967), [a failed sandbox that exits successfully in Qwen Code](https://github.com/QwenLM/qwen-code/issues/19272) and [temporary files left behind by Gemini CLI](https://github.com/google-gemini/gemini-cli/issues/30652).
+
+[All merged PRs in other public repositories](https://github.com/search?type=pullrequests&q=is%3Apr+is%3Amerged+author%3AWJDdidi-1+-user%3AWJDdidi-1+is%3Apublic+sort%3Aupdated-desc) · [Public issue reports](https://github.com/search?type=issues&q=is%3Aissue+author%3AWJDdidi-1+-user%3AWJDdidi-1+is%3Apublic+sort%3Aupdated-desc)
+
+## Tools I maintain
+
+**[AI Context Doctor](https://github.com/WJDdidi-1/ai-context-doctor)** scans a repository locally for logs, build output and large exports that crowd out useful code in a coding agent’s context. I set requirements and review criteria for this AI-assisted project. [Run the example](https://github.com/WJDdidi-1/ai-context-doctor#what-it-looks-like) · [npm](https://www.npmjs.com/package/ai-context-doctor)
+
+[![Scan a sample repository, apply context rules and report candidate noise.](media/context-doctor.png)](https://github.com/WJDdidi-1/ai-context-doctor#what-it-looks-like)
+
+| When you need to… | Try |
+| --- | --- |
+| Find tests that passed only after a retry | [flake-ledger](https://github.com/WJDdidi-1/flake-ledger) |
+| Measure whether a build cache saves time | [cache-verdict](https://github.com/WJDdidi-1/cache-verdict) |
+| Diagnose a missing command across shells | [cli-path-doctor](https://github.com/WJDdidi-1/cli-path-doctor) |
+| Spot missed or hung cron jobs | [loud-cron](https://github.com/WJDdidi-1/loud-cron) |
+| Check npm provenance against a trusted repository and workflow | [lockfile-provenance-gate](https://github.com/WJDdidi-1/lockfile-provenance-gate) |
+| Test a packaged DeepSeek Harness plugin | [dsh-plugin-toolkit](https://github.com/WJDdidi-1/dsh-plugin-toolkit) |
+
+## Robotics and coursework
+
+**[DualSense](projects/dualsense/) · What happens when two sensors disagree?** Our UVA team explored Wi-Fi CSI and radar for respiration sensing. This hardware-free demo uses synthetic inputs. Watch the estimate change as radar drops out and disappear when neither sensor is available.
+
+[![Three synthetic cases: confidence-weighted fusion, radar dropout, and both estimates unavailable.](projects/dualsense/media/fusion-demo.gif)](projects/dualsense/)
+
+[Static preview](projects/dualsense/media/fusion-preview.png) · [Explore the fusion cases](projects/dualsense/)
 
 **[NAO hospital navigation](https://github.com/WJDdidi-1/HRI_NaoHospital)** · Robotics team project  
 I helped integrate and test dialogue and navigation for a UVA demo. Comparing API-based dialogue with a keyword approach made response time a design decision. [System diagram](https://github.com/WJDdidi-1/HRI_NaoHospital/blob/main/docs/architecture.svg) · [Draft A* comparison](https://github.com/WJDdidi-1/HRI_NaoHospital/pull/2)
@@ -18,29 +48,18 @@ I helped integrate and test dialogue and navigation for a UVA demo. Comparing AP
 **[GraphTALK](https://github.com/WJDdidi-1/GML-Machine-Learning-On-Graphs)** · Machine learning team project  
 Our team studied ASL recognition with skeleton keypoints extracted from video. I worked on preprocessing, graph representation and evaluation. [Draft update to video-level validation](https://github.com/WJDdidi-1/GML-Machine-Learning-On-Graphs/pull/2)
 
+**[Raspberry Pi inference](https://github.com/WJDdidi-1/Group-4-AI-Hardware-Raspberry-Pi)** · AI hardware  
+Our group compared four CNNs on handwritten digits, tracking accuracy, inference latency, CPU use and memory.
+
+**[Network traffic classification](https://github.com/WJDdidi-1/NetworkFinal)** · Privacy and machine learning  
+How much does adding noise to network flow features change port-scan detection? The experiment compares precision and recall across privacy settings with a noise-free baseline.
+
+**Study notes in Chinese** · [Temporal logic for cyber-physical systems](https://github.com/WJDdidi-1/CPS) · [TensorFlow examples](https://github.com/WJDdidi-1/TensorflowBasic)
+
 I also wrote a [conference paper on calcium-imaging data](https://doi.org/10.1145/3644116.3644160), using deconvolution and statistical analysis to examine fluorescence signals.
 
 <details>
-<summary>More developer tools</summary>
-
-- [DSH Plugin Toolkit](https://github.com/WJDdidi-1/dsh-plugin-toolkit) checks whether a packaged DeepSeek Harness plugin can be loaded and tested.
-- [Flake Ledger](https://github.com/WJDdidi-1/flake-ledger) reads JUnit reports and keeps evidence of tests that only passed after a retry.
-
-</details>
-
-## Try a demo
-
-### DualSense fusion demo
-
-[![Three synthetic cases: confidence-weighted fusion, radar dropout, and both estimates unavailable.](projects/dualsense/media/fusion-demo.gif)](projects/dualsense/)
-
-The animation shows 14 and 18 BPM combining to 15 BPM, a fallback to 14 BPM when radar drops out, and no estimate when both inputs are missing. [Static preview](projects/dualsense/media/fusion-preview.png).
-
-### AI Context Doctor
-
-[![Scan a sample repository, apply context rules and report candidate noise.](media/context-doctor.png)](https://github.com/WJDdidi-1/ai-context-doctor#what-it-looks-like)
-
-The local fixture run scanned 8 files and reported a context health score of 43/100. [Run the same CLI example](https://github.com/WJDdidi-1/ai-context-doctor#what-it-looks-like).
+<summary>Explore the NAO planner and replay the robot car simulation</summary>
 
 ### NAO hospital navigation
 
@@ -52,13 +71,9 @@ The seven planner tests ran locally. The physical demonstration uses the NAOqi r
 
 [![A command becomes an intent, the simulated controller navigates around an obstacle and the car stops at its target.](media/robot-car.png)](https://github.com/WJDdidi-1/Smart-Robotic-Car-with-LLM-Interaction)
 
-
 [![Path recorded in simulation. The car steers around a circular obstacle and stops near its target.](https://raw.githubusercontent.com/WJDdidi-1/Smart-Robotic-Car-with-LLM-Interaction/9b443b675c7f2ed9e337f265979d49cfc813b289/docs/demo-path.svg)](https://github.com/WJDdidi-1/Smart-Robotic-Car-with-LLM-Interaction)
 
 The plot comes from a [Python car simulation](https://github.com/WJDdidi-1/Smart-Robotic-Car-with-LLM-Interaction) that turns a command into motion. Hardware integration is a next step.
-
-<details>
-<summary>Replay the car demo</summary>
 
 From a checkout of the simulation repository, run:
 
@@ -73,3 +88,5 @@ The demo reports whether the car arrived and the closest clearance recorded on t
 ## What I want to explore
 
 If a robot can only take a few measurements before it moves, which ones should it take? I’d start with two simple selection rules on the same simulated map, then see whether they still work when the space gets crowded.
+
+Follow me for small debugging tools, upstream fixes and robotics experiments you can run without hardware. If one of my tools misses a case, a minimal example in the repository’s issue tracker is especially helpful.
