@@ -2,7 +2,7 @@
 
 I build developer tools and study how robots make decisions from imperfect sensor data. I studied electrical engineering at the University of Virginia.
 
-[Open source](#open-source) · [Tools I maintain](#tools-i-maintain) · [Robotics and coursework](#robotics-and-coursework) · [Personal site](https://wjddidi-1.github.io/)
+[Open source](#open-source) · [Tools I maintain](#tools-i-maintain) · [Robotics and coursework](#robotics-and-coursework)
 
 ## Open source
 
@@ -10,19 +10,7 @@ I build developer tools and study how robots make decisions from imperfect senso
 
 | More merged fixes | What changed |
 | --- | --- |
-| [ojg #353](https://github.com/ohler55/ojg/pull/353) · Go | Fixed nested JSONPath filters so `# Felix Wang
-
-I build developer tools and study how robots make decisions from imperfect sensor data. I studied electrical engineering at the University of Virginia.
-
-[Open source](#open-source) · [Tools I maintain](#tools-i-maintain) · [Robotics and coursework](#robotics-and-coursework) · [Personal site](https://wjddidi-1.github.io/)
-
-## Open source
-
-**How did a packet count end up in an address field?** On macOS, `netstat -ib` sometimes leaves the address blank. The `jc` parser shifted every counter that followed one column to the left. I reproduced the bug on 11 of 40 rows, [reported it in jc #935](https://github.com/kellyjonbrazil/jc/issues/935) and [fixed the parser in #936](https://github.com/kellyjonbrazil/jc/pull/936).
-
-| More merged fixes | What changed |
-| --- | --- |
- still points to the original document. A query that returned `[]` now finds `[[1,2]]` in the regression case. |
+| [ojg #353](https://github.com/ohler55/ojg/pull/353) · Go | Fixed nested JSONPath filters so the root identifier refers to the original document. The regression case now returns `[[1,2]]` instead of `[]`. |
 | [goja #926](https://github.com/dop251/goja/pull/926) · Go | Fixed how the JavaScript compiler handles `super` in class field initializers. |
 | [LiquidJS #1040](https://github.com/harttle/liquidjs/pull/1040) · TypeScript | Made array searches respect Liquid’s rules for values like `0` and `""`. |
 | [lopdf #705](https://github.com/J-F-Liu/lopdf/pull/705) · Rust | Resolved indirect PDF references when reading font encodings. |
