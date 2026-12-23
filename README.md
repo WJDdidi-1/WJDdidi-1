@@ -6,15 +6,23 @@ I build developer tools and study how robots make decisions from imperfect senso
 
 ## Open source
 
+**Where did three hours go?** I reproduced a SQL Server timestamp bug in both ConnectorX backends for SQL Server. A value of `12:34:56 +03:00` came back as `06:34:56Z` instead of `09:34:56Z`. The server had already converted the time to UTC. [My fix in ConnectorX #1185](https://github.com/sfu-db/connector-x/pull/1185) removed the second subtraction.
+
 **How did a packet count end up in an address field?** On macOS, `netstat -ib` sometimes leaves the address blank. The `jc` parser shifted every counter that followed one column to the left. I reproduced the bug on 11 of 40 rows, [reported it in jc #935](https://github.com/kellyjonbrazil/jc/issues/935) and [fixed the parser in #936](https://github.com/kellyjonbrazil/jc/pull/936).
+
+<details>
+<summary>More merged fixes in Marked, goja, ojg, LiquidJS and other projects</summary>
 
 | More merged fixes | What changed |
 | --- | --- |
+| [Marked #4386](https://github.com/markedjs/marked/pull/4386) · JavaScript | Kept dotless `ı` distinct from `i` when matching Markdown reference links. |
 | [ojg #353](https://github.com/ohler55/ojg/pull/353) · Go | Fixed nested JSONPath filters so the root identifier refers to the original document. The regression case now returns `[[1,2]]` instead of `[]`. |
 | [goja #926](https://github.com/dop251/goja/pull/926) · Go | Fixed how the JavaScript compiler handles `super` in class field initializers. |
 | [LiquidJS #1040](https://github.com/harttle/liquidjs/pull/1040) · TypeScript | Made array searches respect Liquid’s rules for values like `0` and `""`. |
 | [lopdf #705](https://github.com/J-F-Liu/lopdf/pull/705) · Rust | Resolved indirect PDF references when reading font encodings. |
 | [ozzo-validation #244](https://github.com/go-ozzo/ozzo-validation/pull/244) · Go | Kept validation errors for different integer map keys from overwriting each other. |
+
+</details>
 
 I also write bug reports with steps to reproduce them, including [a silently dropped Send in LangGraph](https://github.com/langchain-ai/langgraph/issues/9967), [a failed sandbox that exits successfully in Qwen Code](https://github.com/QwenLM/qwen-code/issues/19272) and [temporary files left behind by Gemini CLI](https://github.com/google-gemini/gemini-cli/issues/30652).
 
@@ -24,13 +32,18 @@ I also write bug reports with steps to reproduce them, including [a silently dro
 
 **[AI Context Doctor](https://github.com/WJDdidi-1/ai-context-doctor)** scans a repository locally for logs, build output and large exports that crowd out useful code in a coding agent’s context. I set requirements and review criteria for this AI-assisted project.
 
+[On Vue’s core repository](https://github.com/WJDdidi-1/ai-context-doctor#on-real-repositories), the scanner checked 705 files (6.58 MB) and flagged binary files as the largest source of noise. It estimates what might enter context from file metadata and rules. It cannot see what an agent actually reads.
+
 Run `npx ai-context-doctor` from your project root to see which files take up the most space. [See sample output](https://github.com/WJDdidi-1/ai-context-doctor#what-it-looks-like) · [npm](https://www.npmjs.com/package/ai-context-doctor)
 
 [![Scan a sample repository, apply context rules and report candidate noise.](media/context-doctor.png)](https://github.com/WJDdidi-1/ai-context-doctor#what-it-looks-like)
 
+**[Flake Ledger](https://github.com/WJDdidi-1/flake-ledger) · Five green runs, seven attempts.** The sample checkout test passed every run, but twice it needed a retry. Flake Ledger reads JUnit XML across runs to show which tests hide failures behind a green build.
+
+From the [example checkout](https://github.com/WJDdidi-1/flake-ledger#a-real-session), run `flake-ledger explain examples/runs 'com.example.CheckoutTest::appliesCoupon'` to trace the retries.
+
 | When you need to… | Try |
 | --- | --- |
-| Find tests that passed only after a retry | [flake-ledger](https://github.com/WJDdidi-1/flake-ledger) |
 | Measure whether a build cache saves time | [cache-verdict](https://github.com/WJDdidi-1/cache-verdict) |
 | Diagnose a missing command across shells | [cli-path-doctor](https://github.com/WJDdidi-1/cli-path-doctor) |
 | Spot missed or hung cron jobs | [loud-cron](https://github.com/WJDdidi-1/loud-cron) |
