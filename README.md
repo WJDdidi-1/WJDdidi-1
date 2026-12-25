@@ -6,7 +6,7 @@ I build developer tools and study how robots make decisions from imperfect senso
 
 ## Open source
 
-**Where did three hours go?** I reproduced a SQL Server timestamp bug in both ConnectorX backends for SQL Server. A value of `12:34:56 +03:00` came back as `06:34:56Z` instead of `09:34:56Z`. The server had already converted the time to UTC. [My fix in ConnectorX #1185](https://github.com/sfu-db/connector-x/pull/1185) removed the second subtraction.
+**Where did three hours go?** I reproduced a SQL Server timestamp bug in both ConnectorX backends (`mssql-tds` and `tiberius`). A value of `12:34:56 +03:00` came back as `06:34:56Z` instead of `09:34:56Z`. The server had already converted the time to UTC. [My fix in ConnectorX #1185](https://github.com/sfu-db/connector-x/pull/1185) removed the second subtraction.
 
 **How did a packet count end up in an address field?** On macOS, `netstat -ib` sometimes leaves the address blank. The `jc` parser shifted every counter that followed one column to the left. I reproduced the bug on 11 of 40 rows, [reported it in jc #935](https://github.com/kellyjonbrazil/jc/issues/935) and [fixed the parser in #936](https://github.com/kellyjonbrazil/jc/pull/936).
 
@@ -52,9 +52,13 @@ From the [example checkout](https://github.com/WJDdidi-1/flake-ledger#a-real-ses
 
 ## Robotics and coursework
 
-**[DualSense](projects/dualsense/) · What happens when two sensors disagree?** Our UVA team explored Wi-Fi CSI and radar for respiration sensing. This hardware-free demo uses synthetic inputs. Watch the estimate change as radar drops out and disappear when neither sensor is available.
+**[DualSense](projects/dualsense/) · What happens when two sensors disagree?** Our UVA team explored Wi-Fi CSI and radar for respiration sensing. In this synthetic demo, Wi-Fi reports 14 breaths per minute and radar reports 18. With a 3∶1 confidence ratio, the estimate is **15**. When radar drops out, it falls back to **14**.
 
 [![Three synthetic cases: confidence-weighted fusion, radar dropout, and both estimates unavailable.](projects/dualsense/media/fusion-demo.gif)](projects/dualsense/)
+
+**What if both sensors report zero confidence?** The rule gives two available readings equal weight because it floors both confidence scores. With no readings at all, it returns no estimate. These checks cover the decision logic only. They don’t measure sensor accuracy.
+
+Run all seven [regression tests](projects/dualsense/verify.py) from the root of [this repository](https://github.com/WJDdidi-1/WJDdidi-1) with `python3 projects/dualsense/verify.py`.
 
 [Static preview](projects/dualsense/media/fusion-preview.png) · [Explore the fusion cases](projects/dualsense/)
 
